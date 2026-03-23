@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>HostCloud</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Work+Sans:300,400,500,600,700" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link rel="stylesheet" href="css/animate.css">
+
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/magnific-popup.css">
+
+    <link rel="stylesheet" href="css/flaticon.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">HostCloud</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+                aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="oi oi-menu"></span> Menu
+            </button>
+
+            <div class="collapse navbar-collapse" id="ftco-nav">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item "><a href="/user/user-dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li class="nav-item" active><a href="/user/file-upload.html" class="nav-link"> Upload </a></li>
+                    <!-- <li class="nav-item"><a href="/user/cloud-login.html" class="nav-link"></a></li> -->
+                    <li class="nav-item"><a href="/user/data-storage.html" class="nav-link">Data Storage</a></li>
+                    <li class="nav-item"><a href="/user/my-profile.html" class="nav-link">Profile</a></li>
+                    <li class="nav-item cta"><a href="/main/index.html" class="nav-link"><span>Logout</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- END nav -->
+
+
+    <div class="hero-wrap hero-wrap-2" style="background-image: url('images/bg_1.jpg');"
+        data-stellar-background-ratio="0.5">
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="row no-gutters slider-text align-items-end justify-content-start">
+                <div class="col-md-8 ftco-animate text-center text-md-left mb-5">
+                    <p class="breadcrumbs mb-0"><span class="mr-3"><a href="index.html">User <i
+                                    class="ion-ios-arrow-forward"></i></a></span> <span>dashboard</span></p>
+                    <h1 class="mb-3 bread">Dashboard</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- header end -->
+
+    <!-- Upload start -->
+   
+    <section class="ftco-section bg-light">
+    	<div class="container">
+    		<div class="row justify-content-center mb-5 pb-3">
+          <div class="col-md-7 text-center heading-section ftco-animate">
+            
+          </div>
+        </div>
+    		<div class="row d-flex justify-content-center">
+	    
+               <div class="col-lg-6 col-md-6 ftco-animate" >
+	          <div class="block-7"  style="border:solid 1px blue">
+                <div class="media  services ">
+                <div class="icon d-flex align-items-center justify-content-center">
+                    <span class="flaticon-cloud"></span>
+            	</div>
+	            <div class="text-center" >
+		            <h1 class="heading">Upload Files</h1>
+                    <input type="file" class="form-control" placeholder="upload Image">
+		           
+		           
+	            </div>
+	          </div>
+              </div>
+	        </div>
+	      </div>
+    	</div>
+    </section>
+
+
+    <!-- Upload end -->
+
+    <!-- footer start -->
+
+    <footer class="ftco-footer ftco-bg-dark ftco-section">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4">
+              <h2 class="ftco-heading-2">HostCloud</h2>
+			  <p>This project implements Data Duplication Removal Technology using AWS services to optimize cloud storage. It uses the MD5 hashing algorithm to detect duplicate files and stores only a single copy in Amazon S3, reducing storage cost and improving performance.</p>
+              <ul class="ftco-footer-social list-unstyled mb-0">
+                <li class="ftco-animate"><a href="#"><span class="fa fa-twitter"></span></a></li>
+	              <li class="ftco-animate"><a href="#"><span class="fa fa-facebook"></span></a></li>
+	              <li class="ftco-animate"><a href="#"><span class="fa fa-instagram"></span></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md">
+             <div class="ftco-footer-widget mb-4">
+              <h2 class="ftco-heading-2">Navigational</h2>
+              <ul class="list-unstyled">
+                <li><a href="{% url 'home' %}" class="py-2 d-block">Home</a></li>
+                <li><a href="{% url 'cloud_login' %}" class="py-2 d-block">Cloud</a></li>
+                <li><a href="{% url 'user_login' %}" class="py-2 d-block">User</a></li>
+                <li><a href="{% url 'about' %}" class="py-2 d-block">About Us</a></li>
+                <li><a href="{% url 'contact' %}" class="py-2 d-block">Contact</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md">
+            <div class="ftco-footer-widget mb-4">
+            	<h2 class="ftco-heading-2">Address</h2>
+            	<div class="block-23 mb-3">
+	              <ul>
+	                <li><span class="mr-3 fa fa-map-marker"></span><span class="text"><ul>
+						<li>1- 378, ADB Road, Surampalem,</li>
+						<li>Near Kakinada, Kakinada District,</li> 
+						 <li>Andhra Pradesh, India - 533437</li>
+					 </ul></span></li>
+					 <li><a href="https://pragati.ac.in/" target="_blank"><span class="mr-3 fa fa-link"></span><span class="text">https://pragati.ac.in/</span></a></li>
+	                <li><a href="#"><span class="mr-3 fa fa-phone"></span><span class="text">7075104489</span></a></li>
+	                <li><a href="#"><span class="mr-3 fa fa-envelope"></span><span class="text">dhanushsaikalepu@gmail.com</span></a></li>
+	              </ul>
+	            </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12 text-center">
+
+            <p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | Designed & Developed <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://pragati.ac.in/" target="_blank">Pragati Engineering College CSE-Batch-12</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+
+
+
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
+            <circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
+            <circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
+                stroke="#F96D00" />
+        </svg></div>
+
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBVWaKrjvy3MaE7SQ74_uJiULgl1JY0H2s&sensor=false"></script>
+    <script src="js/google-map.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
+<!-- footer end -->

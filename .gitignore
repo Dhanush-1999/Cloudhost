@@ -1,0 +1,147 @@
+# =========================
+
+# 🐍 PYTHON
+
+# =========================
+
+**pycache**/
+*.py[cod]
+*$py.class
+
+# =========================
+
+# 🧪 VIRTUAL ENVIRONMENTS
+
+# =========================
+
+venv/
+env/
+ENV/
+.venv/
+.myenv/
+myvenv/
+
+# =========================
+
+# 🌐 DJANGO
+
+# =========================
+
+*.log
+*.pot
+*.pyc
+
+# Database
+
+db.sqlite3
+db.sqlite3-journal
+
+# =========================
+
+# 📁 STATIC & MEDIA FILES
+
+# =========================
+
+staticfiles/
+media/
+files/
+uploads/
+
+# =========================
+
+# 🔐 ENVIRONMENT VARIABLES
+
+# =========================
+
+.env
+.env.*
+*.env
+
+# =========================
+
+# 💻 IDE FILES
+
+# =========================
+
+# VS Code
+
+.vscode/
+
+# PyCharm
+
+.idea/
+
+# =========================
+
+# 🖥️ OS FILES
+
+# =========================
+
+.DS_Store
+Thumbs.db
+
+# =========================
+
+# 📦 BUILD / CACHE FILES
+
+# =========================
+
+build/
+dist/
+*.egg-info/
+
+# =========================
+
+# 🧪 TEST / COVERAGE
+
+# =========================
+
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+
+# =========================
+
+# 🌐 OPTIONAL FRONTEND
+
+# =========================
+
+node_modules/
+
+# =========================
+
+# 🔑 SECRET FILES
+
+# =========================
+
+secrets.json
+*.key
+*.pem
+
+# =========================
+
+# 📂 DJANGO MIGRATIONS
+
+# (KEEP for project submission)
+
+# =========================
+
+# Commented so migrations are tracked
+
+# **/migrations/*.py
+
+# !**/migrations/**init**.py
+
+# =========================
+
+# 📝 TEMP FILES
+
+# =========================
+
+*.tmp
+*.bak
+*.swp
