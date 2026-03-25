@@ -37,7 +37,7 @@
                     <li class="nav-item active" ><a href="{% url 'data_storage' %}" class="nav-link">Data Storage</a></li>
                     <li class="nav-item" ><a href="{% url 'data_search' %}" class="nav-link">Data Search</a></li>
                     <li class="nav-item"><a href="{% url 'profile' %}" class="nav-link">Profile</a></li>
-                    <li class="nav-item cta"><a href="{% url 'home' %}" class="nav-link"><span>Logout</span></a></li>
+                    <li class="nav-item cta"><a href="{% url 'user_logout' %}" class="nav-link"><span>Logout</span></a></li>
                 </ul>
             </div>
         </div>
@@ -98,20 +98,35 @@
                                 
                    {% if messages %}              
                    {% for message in messages %}
-                     {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                     {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
                          <script>swal({
-                           title: "",
+                           title: "Success",
+                           text: "{{message}}",
+                           icon: "success",
+                           button: "OK",
+                         });
+                       </script>
+                     {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                         <script>swal({
+                           title: "Warning",
                            text: "{{message}}",
                            icon: "warning",
                            button: "OK",
                          });
                        </script>
-                       
+                     {% elif message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+                         <script>swal({
+                           title: "Error",
+                           text: "{{message}}",
+                           icon: "error",
+                           button: "OK",
+                         });
+                       </script>
                      {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
                          <script>swal({
-                           title: "Success :)",
+                           title: "Info",
                            text: "{{message}}",
-                           icon: "success",
+                           icon: "info",
                            button: "OK",
                          });
                        </script>

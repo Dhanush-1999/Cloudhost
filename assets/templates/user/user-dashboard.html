@@ -37,7 +37,7 @@
                     <li class="nav-item" ><a href="{% url 'data_search' %}" class="nav-link">Data Search</a></li>
                   
                     <li class="nav-item"><a href="{% url 'profile' %}" class="nav-link">Profile</a></li>
-                    <li class="nav-item cta"><a href="{% url 'home' %}" class="nav-link"><span>Logout</span></a></li>
+                    <li class="nav-item cta"><a href="{% url 'user_logout' %}" class="nav-link"><span>Logout</span></a></li>
                 </ul>
             </div>
         </div>
@@ -123,7 +123,7 @@
             	</div>
 	            <div class="text-center" >
 		            <h1 class="heading">Total Downloads</h1>
-		            <span class="price"><sup></sup> <span class="number">50<small class="per"></small></span>
+		            <span class="price"><sup></sup> <span class="number">{{ total_downloads }}<small class="per"></small></span>
 		           
 		           
 	            </div>

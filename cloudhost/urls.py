@@ -15,10 +15,6 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from ast import If
-from xml.dom.minidom import Document
-
-
 from django.conf.urls.static import static
 from django.conf import settings
 from cloudapp import views as cloudapp_views
@@ -40,6 +36,8 @@ urlpatterns = [
 
 
     path('cloud_login',cloudapp_views.cloud_login,name='cloud_login'),
+
+    path('cloud_logout',cloudapp_views.cloud_logout,name='cloud_logout'),
 
     path('cloud_dashboard', cloudapp_views.cloud_dashboard,name='cloud_dashboard'),
 
@@ -67,6 +65,8 @@ urlpatterns = [
     path('user_otp',userapp_views.user_otp,name='user_otp'),
 
     path('user_login',userapp_views.user_login,name='user_login'),
+
+    path('user_logout',userapp_views.user_logout,name='user_logout'),
 
     path('user_register', userapp_views.user_register,name='user_register'),
 

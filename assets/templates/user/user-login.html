@@ -94,18 +94,33 @@
                                 
                                 {% if messages %}              
                                 {% for message in messages %}
-                                  {% if message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                                  {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
                                       <script>swal({
-                                        title: "",
+                                        title: "Error",
+                                        text: "{{message}}",
+                                        icon: "error",
+                                        button: "OK",
+                                      });
+                                    </script>
+                                  {% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                                      <script>swal({
+                                        title: "Warning",
                                         text: "{{message}}",
                                         icon: "warning",
                                         button: "OK",
                                       });
                                     </script>
-                                    
                                   {% elif message.level == DEFAULT_MESSAGE_LEVELS.INFO %}
                                       <script>swal({
-                                        title: "Success :)",
+                                        title: "Info",
+                                        text: "{{message}}",
+                                        icon: "info",
+                                        button: "OK",
+                                      });
+                                    </script>
+                                  {% elif message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                                      <script>swal({
+                                        title: "Success",
                                         text: "{{message}}",
                                         icon: "success",
                                         button: "OK",
