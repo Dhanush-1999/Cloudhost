@@ -103,7 +103,7 @@ def cloud_user_authentications(request):
 def accept_user(request, id):
     try:
         user = get_object_or_404(UserModel, user_id=id)
-        user.status = 'active'
+        user.status = 'accepted'
         user.save(update_fields=['status'])
         messages.success(request, f'User {user.user_name} has been accepted.')
     except Exception as e:

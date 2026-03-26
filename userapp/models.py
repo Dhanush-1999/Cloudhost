@@ -3,6 +3,19 @@ from django.contrib.auth.hashers import make_password
 
 # Create your models here.
 
+USER_STATUS_CHOICES = [
+    ('pending', 'Pending'),
+    ('accepted', 'Accepted'),
+    ('rejected', 'Rejected'),
+]
+
+FILE_STATUS_CHOICES = [
+    ('pending', 'Pending'),
+    ('accepted', 'Accepted'),
+    ('rejected', 'Rejected'),
+]
+
+
 class UserModel(models.Model):
     user_id = models.AutoField(primary_key=True)
     user_name = models.CharField(help_text='user_name', max_length=50)
@@ -12,7 +25,7 @@ class UserModel(models.Model):
     location = models.CharField(help_text='location', max_length=200)
     dob = models.DateField(help_text='dob')
     user_image = models.ImageField(upload_to='user_image', blank=True, null=True)
-    status = models.CharField(max_length=50, default='pending', null=True)
+    status = models.CharField(max_length=20, choices=USER_STATUS_CHOICES, default='pending')
     reg_date = models.DateField(auto_now_add=True)
 
     class Meta:
@@ -35,8 +48,8 @@ class FileUploadModel(models.Model):
     file_hash = models.CharField(help_text='MD5 hash of file content', max_length=32, db_index=True, null=True, blank=True)
     reference_count = models.PositiveIntegerField(help_text='Number of deduplicated references', default=1)
     download_count = models.PositiveIntegerField(help_text='Number of times this file has been downloaded', default=0)
-    status = models.CharField(max_length=50, default='pending', null=True)
-    file_uploaded_date = models.DateField(auto_now_add=True, null=True)
+    status = models.CharField(max_length=20, choices=FILE_STATUS_CHOICES, default='pending')
+    file_uploaded_date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = 'file_details'
@@ -47,14 +60,10 @@ class FileUploadModel(models.Model):
 
 class OTPCode(models.Model):
     user = models.ForeignKey(UserModel, on_delete=models.CASCADE, related_name='otp_codes')
-    file = models.ForeignKey(FileUploadModel, on_delete=models.CASCADE, related_name='otp_codes', null=True, blank=True)
+    file = models.ForeignKey(FileUploadModel, on_delete=models.CASCADE, null=True, blank=True, related_name='otp_codes')
     otp_code = models.CharField(max_length=6)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField()
-    used = models.BooleanField(default=False)
-    created_at = models.DateTimeField(auto_now_add=True)
-    expires_at = models.DateTimeField()
-    file = models.ForeignKey(FileUploadModel, on_delete=models.CASCADE, null=True, blank=True, related_name='otp_codes')
     used = models.BooleanField(default=False)
 
     class Meta:

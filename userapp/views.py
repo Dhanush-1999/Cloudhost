@@ -185,15 +185,19 @@ def user_otp(request):
         otp_obj.used = True
         otp_obj.save(update_fields=['used'])
 
-        # After OTP verification, set status to active
-        user.status = 'active'
+        # After OTP verification, set status to accepted
+        user.status = 'accepted'
         user.save(update_fields=['status'])
 
-        messages.success(request, 'OTP verified successfully. Please login with your credentials.')
+        messages.success(request, 'OTP verified successfully. Your account is accepted. Please log in.')
+        return redirect('user_login')
+
+    # Already accepted users should go to dashboard instead of re-verifying
+    if user.status == 'accepted':
+        messages.info(request, 'Your account is already verified. Please log in.')
         return redirect('user_login')
 
     return render(request, 'user/user-otp.html')
-
 
 @login_required
 def user_dashboard(request):
@@ -246,8 +250,17 @@ def download_otp(request):
          otp_obj.used = True
          otp_obj.save(update_fields=['used'])
 
-         # Serve the file directly
+         # Serve the file directly only if accepted
          file_entry = get_object_or_404(FileUploadModel, file_id=request.session['file_id'], user_id=user_id)
+
+         if file_entry.status == 'rejected':
+             messages.error(request, 'File access denied by admin.')
+             return redirect('data_search')
+
+         if file_entry.status != 'accepted':
+             messages.warning(request, 'File is not yet accepted by admin.')
+             return redirect('data_search')
+
          file_entry.download_count += 1
          file_entry.save(update_fields=['download_count'])
          
@@ -260,10 +273,11 @@ def data_search(request):
     user_id = request.session.get('user_id')
     query = request.POST.get('search', '').strip() if request.method == 'POST' else ''
     
-    # Authorization: filter only current user's files
+    # Authorization: filter only current user's accepted files
     if query:
         files = FileUploadModel.objects.filter(
-            user_id=user_id
+            user_id=user_id,
+            status='accepted'
         ).filter(
             Q(file_id__icontains=query)
             | Q(file_name__icontains=query)
@@ -272,7 +286,7 @@ def data_search(request):
             | Q(file_uploaded_date__icontains=query)
         )
     else:
-        files = FileUploadModel.objects.filter(user_id=user_id).order_by('file_uploaded_date')
+        files = FileUploadModel.objects.filter(user_id=user_id, status='accepted').order_by('file_uploaded_date')
 
     return render(request, 'user/data-search.html', {'data': files})
     
@@ -281,6 +295,14 @@ def download_btn(request, id):
     user_id = request.session.get('user_id')
     user = get_object_or_404(UserModel, user_id=user_id)
     file_entry = get_object_or_404(FileUploadModel, file_id=id, user=user)
+
+    if file_entry.status == 'rejected':
+        messages.error(request, 'File access denied by admin.')
+        return redirect('data_search')
+
+    if file_entry.status != 'accepted':
+        messages.warning(request, 'Your requested file is not yet accepted by admin for download.')
+        return redirect('data_search')
 
     otp_code = _generate_otp(user, file=file_entry)
     _send_sms(user.mobile, f'Welcome to CloudHost, your Private Key OTP is {otp_code}.')
@@ -381,16 +403,27 @@ def user_login(request):
 
             # Check user status
             if user.status == 'rejected':
-                messages.error(request, 'Your account has been rejected. Please contact support.')
-                return render(request, 'user/user-login.html')
-            
-            if user.status != 'active':
-                # User hasn't verified OTP yet or awaiting approval
+                user.status = 'pending'
+                user.save(update_fields=['status'])
                 request.session['user_id'] = user.user_id
-                messages.info(request, 'Please verify your email with OTP to complete registration.')
+
+                otp_code = _generate_otp(user)
+                _send_sms(user.mobile, f'Your CloudHost OTP is: {otp_code}. Please enter this code to complete verification.')
+
+                messages.warning(request, 'Your account was rejected; a new OTP has been sent for re-verification.')
                 return redirect('user_otp')
 
-            # User is active and verified
+            if user.status != 'accepted':
+                # User hasn't verified OTP yet or awaiting admin approval
+                request.session['user_id'] = user.user_id
+
+                otp_code = _generate_otp(user)
+                _send_sms(user.mobile, f'Your CloudHost OTP is: {otp_code}. Please enter this code to complete verification.')
+
+                messages.info(request, 'Please verify your OTP to complete registration. An OTP has been sent to your registered mobile.')
+                return redirect('user_otp')
+
+            # User is accepted and verified
             request.session['user_id'] = user.user_id
             request.session['user_name'] = user.user_name
             messages.success(request, 'Logged in successfully.')

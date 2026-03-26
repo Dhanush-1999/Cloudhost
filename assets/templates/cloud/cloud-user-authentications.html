@@ -247,7 +247,7 @@
                                         <div class="col-12"
                                           style="display:flex;justify-content:space-around;padding:8px">
                                           <h4 style="font-family:italic;color:rgb(89, 88, 92)">Uploded Date</h4>
-                                          <h4 style="font-family:italic;color:rgb(10, 46, 87)">{{h.file_uploded_date}}</h4>
+                                          <h4 style="font-family:italic;color:rgb(10, 46, 87)">{{h.file_uploaded_date|date:'Y-m-d'}}</h4>
 
                                         </div>
                                         <div class="col-12">
@@ -271,17 +271,14 @@
 
                             <td>
                               {% if h.status == 'pending' %}
-                              <div class="badge badge-inverse-info"> pending</div>
+                              <div class="badge badge-inverse-info">Pending</div>
+                              {% elif h.status == 'accepted' %}
+                              <div class="badge badge-inverse-success">Accepted</div>
+                              {% elif h.status == 'rejected' %}
+                              <div class="badge badge-inverse-danger">Rejected</div>
+                              {% else %}
+                              <div class="badge badge-secondary">{{ h.status }}</div>
                               {% endif %}
-
-                              {% if h.status == 'Accepted' %}
-                              <div class="badge badge-inverse-success"> Accepted </div>
-                              {% endif %}
-
-                              {% if h.status == 'Rejected' %}
-                              <div class="badge badge-inverse-danger"> Regected </div>
-                            {% endif %}
-                             
                             </td>
                             <td>
                               <a href="/accept_file/{{h.file_id}}" class="badge badge-inverse-success"> Accept </a>

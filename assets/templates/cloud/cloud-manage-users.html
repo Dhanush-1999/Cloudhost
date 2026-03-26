@@ -201,17 +201,14 @@
                               <td>{{u.reg_date}}</td>
                               <td>
                                 {% if u.status == 'pending' %}
-                                <div class="badge badge-inverse-info"> pending</div>
+                                <div class="badge badge-inverse-info">Pending</div>
+                                {% elif u.status == 'accepted' %}
+                                <div class="badge badge-inverse-success">Accepted</div>
+                                {% elif u.status == 'rejected' %}
+                                <div class="badge badge-inverse-danger">Rejected</div>
+                                {% else %}
+                                <div class="badge badge-secondary">{{ u.status }}</div>
                                 {% endif %}
-  
-                                {% if u.status == 'Accepted' %}
-                                <div class="badge badge-inverse-success"> Accepted </div>
-                                {% endif %}
-  
-                                {% if u.status == 'Rejected' %}
-                                <div class="badge badge-inverse-danger"> Regected </div>
-                              {% endif %}
-                               
                               </td>
                             
                                 <td>
